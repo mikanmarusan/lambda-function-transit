@@ -104,6 +104,9 @@ docker-compose up frontend-dev     # Frontend only: http://localhost:3000
 ### Testing & Linting
 
 ```bash
+# Backend + Frontend (the sdlc verify command)
+npm run check               # Backend lint+tests, frontend lint+typecheck+tests+build
+
 # Backend
 npm test                    # All tests
 npm run test:unit           # Unit tests only
