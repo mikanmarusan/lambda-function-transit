@@ -9,7 +9,8 @@
     "test:e2e": "node --test tests/e2e.test.mjs",
     "test:coverage": "c8 node --test tests/*.test.mjs",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "check": "npm run lint && npm test && npm --prefix frontend run lint && npm --prefix frontend run typecheck && npm --prefix frontend test && npm --prefix frontend run build"
   },
   "keywords": [
     "lambda",
