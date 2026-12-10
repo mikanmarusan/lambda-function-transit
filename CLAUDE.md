@@ -68,7 +68,7 @@ The `frontend/` directory is a self-contained Vite + React workspace with its ow
 
 | Workflow | Description |
 |----------|-------------|
-| `ci.yml` | Test backend/frontend, lint, security check, Docker build |
+| `ci.yml` | On every pull request and on pushes to `main`: `check` (`npm run check`), Docker build, security check, SAM template and workflow validation |
 | `deploy-production.yml` | Manual production deploy with frontend S3 sync |
 
 ## Decision & Spec Docs
