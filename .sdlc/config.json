@@ -1,0 +1,5 @@
+{
+  "setup": "npm ci && npm ci --prefix frontend",
+  "verify": "npm run check",
+  "defaultBranch": "main"
+}

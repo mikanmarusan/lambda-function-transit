@@ -1,1 +1,57 @@
-{}
+{
+  "extraKnownMarketplaces": {
+    "ai-native-sdlc": {
+      "source": {
+        "source": "github",
+        "repo": "mikanmarusan/ai-native-sdlc",
+        "ref": "55e0ca9d1a847ad976b18e7b79f84d46075bd596"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "sdlc@ai-native-sdlc": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npm ci)",
+      "Bash(npm ci --prefix frontend)",
+      "Bash(npm run check)"
+    ],
+    "deny": [
+      "Bash(gh pr merge:*)",
+      "Bash(gh pr edit:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push --delete:*)",
+      "Bash(git push --mirror:*)",
+      "Bash(git push --no-verify:*)",
+      "Bash(git push origin main:*)",
+      "Bash(git push origin HEAD:main:*)",
+      "Bash(gh workflow run:*)",
+      "Bash(gh workflow enable:*)",
+      "Bash(gh workflow disable:*)",
+      "Bash(gh secret:*)",
+      "Bash(gh variable:*)",
+      "Bash(gh repo edit:*)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh release:*)",
+      "Bash(aws:*)",
+      "Bash(sam deploy:*)",
+      "Bash(sam delete:*)",
+      "Bash(sam sync:*)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(*.pem)",
+      "Read(*.key)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.ts\"" }]
+      }
+    ]
+  }
+}
