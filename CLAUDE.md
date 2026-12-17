@@ -53,7 +53,7 @@ For the system overview and AWS topology diagram, start at the [`docs/architectu
 | Frontend tests | `frontend/tests/e2e/` | Playwright E2E tests |
 | Docs | `docs/architecture.md` | Architecture overview/index |
 | Docs | `docs/architecture/` | Per-subsystem detail specs (cookie flow, parsing, API contract, observability, deploy/IAM) |
-| Docs | `docs/adr/` | Architecture Decision Records + `INDEX.md` |
+| Docs | `docs/adr/` | Frozen ADRs 0001-0010 |
 | Docs | `docs/intents/` | `sdlc` intents, one directory per intent, and their `TEMPLATE.md` |
 | Docs | `docs/diagrams/` | AWS architecture diagram (`.drawio` + rendered `.png`) |
 
@@ -77,13 +77,9 @@ The `frontend/` directory is a self-contained Vite + React workspace with its ow
 
 ## Decision & Spec Docs
 
-This repo runs ADR-driven and spec-driven documentation. The adoption markers below opt the `record ADR` and `sync specs` skills in by naming their targets — keep them as bare, unfenced top-level lines, because a code fence or HTML comment defeats the skills' line matching:
+The ADR log and the spec doc are frozen (ADR 0010). [`docs/adr/`](./docs/adr/INDEX.md) holds ADRs 0001-0010 as historical records: add no ADR and do not edit the existing ones. [`docs/architecture.md`](./docs/architecture.md) is frozen as of 2026-12-04: nothing syncs it automatically, and humans update it optionally. Decisions from now on live in the sdlc intents under [`docs/intents/`](./docs/intents/).
 
-adr-dir: docs/adr
-
-spec-doc: docs/architecture.md
-
-What goes where: [`docs/adr/`](./docs/adr/INDEX.md) records *why* a decision was made (immutable; a PR merge promotes Proposed -> Accepted, via `record ADR`); [`docs/architecture.md`](./docs/architecture.md) plus `docs/architecture/*.md` describe *what the system does now* (tracks code, synced via `sync specs`). ADRs never edit specs and specs never edit ADRs.
+The x-planning, x-opening-issue, x-fixing-issue, x-orchestrating-loop, x-distilling-lessons, x-recording-adr, and x-syncing-specs skills are not used in this repository; x-recording-adr and x-syncing-specs still treat it as opted in merely because `docs/adr/` and `docs/architecture.md` exist.
 
 ## HOW — Development Workflow
 
