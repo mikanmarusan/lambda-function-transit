@@ -1,8 +1,8 @@
 # ADR Index
 
-Lifecycle: Proposed → Accepted (on PR merge) → {Deprecated | Superseded | Rejected}
+Lifecycle (historical): Proposed → Accepted (on PR merge) → {Deprecated | Superseded | Rejected}
 
-Do not hand-edit rows; this table is regenerated on each run from the `docs/adr/*.md` file set.
+Frozen at 0010 (ADR 0010): no ADR is added after it, and decisions live in `docs/intents/`. This table is no longer regenerated; the 0010 row was added by hand.
 
 | ID | Title | Status | applyTo | File |
 | --- | --- | --- | --- | --- |
@@ -15,3 +15,4 @@ Do not hand-edit rows; this table is regenerated on each run from the `docs/adr/
 | 0007 | Japanese UI microcopy and expanded UI states | Accepted | frontend/index.html, frontend/DESIGN.md, frontend/src/App.tsx, frontend/src/hooks/useTransit.ts, frontend/src/components/** | 0007-japanese-microcopy-and-expanded-ui-states.md |
 | 0008 | Line identity badges and new design tokens | Accepted | src/index.mjs, frontend/DESIGN.md, frontend/src/index.css, frontend/src/design-tokens.css, frontend/src/types/transit.ts, frontend/src/components/**, frontend/tests/design-tokens.test.ts | 0008-line-identity-badges-and-new-design-tokens.md |
 | 0009 | Deploy IAM identity in a separate bootstrap stack | Accepted | infra/deploy-iam.yml, template.yml, .github/workflows/deploy-production.yml | 0009-deploy-iam-bootstrap-stack.md |
+| 0010 | Adopt sdlc and freeze the ADR log | Accepted | .sdlc/config.json, .claude/settings.json, .claude/hooks/guard.ts, .github/workflows/ci.yml, package.json, docs/adr/**, docs/architecture.md, docs/intents/**, CLAUDE.md | 0010-adopt-sdlc-and-freeze-adr-log.md |

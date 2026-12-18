@@ -1,6 +1,8 @@
 # lambda-function-transit - Architecture Spec
 <!-- spec-synced-through: b45b9dfd88d6c38520c91356ad1fb2adb9d05417 -->
 
+> **Frozen as of 2026-12-04** (ADR 0010): this doc is no longer synced automatically and is updated by humans optionally; decisions live in [`docs/intents/`](./intents/).
+
 ## 1. Overview
 
 Fetches train transit information from [Jorudan](https://www.jorudan.co.jp/) (a Japanese transit search service) for a fixed commute route and exposes it through a small JSON API consumed by a React dashboard. Jorudan does not publish a public API and fronts its site with a JavaScript-based bot check, so a hand-rolled cookie-flow scraper running on AWS Lambda is the cheapest way to keep a personal commute board working.
