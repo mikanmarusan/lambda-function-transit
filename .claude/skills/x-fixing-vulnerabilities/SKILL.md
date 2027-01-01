@@ -45,7 +45,7 @@ Detect and fix npm audit vulnerabilities, matching the CI security check (`npm a
 7. Run `npm audit fix` at root (never use `--force`)
 8. Run `npm audit fix --prefix frontend` (never use `--force`)
 9. Re-run `npm audit --audit-level=high` at both locations to check remaining issues
-10. For vulnerabilities that `npm audit fix` cannot resolve, add `overrides` to the relevant `package.json` and run `npm install` to apply
+10. For vulnerabilities that `npm audit fix` cannot resolve, write the proposed `overrides` entries (package, version range, and target `package.json`) into the report under "Manual Intervention Required" for a human to apply. This skill never hand-edits `package.json` or adds `overrides` itself; only `npm audit fix` changes it
 
 ### Phase 3: Verify
 
@@ -85,11 +85,18 @@ Detect and fix npm audit vulnerabilities, matching the CI security check (`npm a
 
 ### Manual Intervention Required
 [Any unresolved vulnerabilities]
+
+Proposed `overrides` (for a human to add to the named `package.json`):
+| Package | Version range | Target `package.json` |
+|---------|---------------|-----------------------|
 ```
+
+Write "None" under "Manual Intervention Required" and omit the proposed `overrides` table when `npm audit fix` resolved every high/critical vulnerability.
 
 ## Rules
 
 - Match CI: `--audit-level=high`
 - Never use `npm audit fix --force`
 - Never skip test verification after fixes
-- Both `package.json` and `package-lock.json` changes must be committed
+- Commit every `package.json` and `package-lock.json` change that `npm audit fix` produced
+- This skill runs outside sdlc: its changes reach `main` through an ordinary PR, not through an intent
